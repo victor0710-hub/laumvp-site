@@ -71,7 +71,7 @@
 
   <main>
     <section class="hero zpd-hero hero-carousel" id="featured-games" role="region" aria-roledescription="carousel" aria-label="Featured LauMVP games">
-      <article class="hero-slide hero-slide-zpd is-active" data-hero-slide role="group" aria-roledescription="slide" aria-label="1 of 2: Zero Pixel Dawn" aria-hidden="false">
+      <article id="featured-game-zpd" class="hero-slide hero-slide-zpd is-active" data-hero-slide role="group" aria-roledescription="slide" aria-label="1 of 2: Zero Pixel Dawn" aria-hidden="false">
         <div class="zpd-hero-image-wrap" aria-hidden="true">
           <img src="assets/zpd-forest-scene.png" alt="" class="zpd-hero-image">
         </div>
@@ -103,7 +103,7 @@
         </div>
       </article>
 
-      <article class="hero-slide hero-slide-highlife" data-hero-slide role="group" aria-roledescription="slide" aria-label="2 of 2: High Life, coming soon" aria-hidden="true" inert>
+      <article id="featured-game-highlife" class="hero-slide hero-slide-highlife" data-hero-slide role="group" aria-roledescription="slide" aria-label="2 of 2: High Life, coming soon" aria-hidden="true" inert>
         <div class="highlife-hero-image-wrap" aria-hidden="true">
           <img src="assets/high-life-hero.png" alt="" class="highlife-hero-image">
         </div>
@@ -119,8 +119,8 @@
 
       <div class="hero-carousel-controls" role="group" aria-label="Choose a featured game">
         <span class="hero-slide-count" aria-hidden="true"><span data-carousel-count>01</span><span class="hero-slide-count-total">/ 02</span></span>
-        <button class="hero-carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Show Zero Pixel Dawn" aria-pressed="true"></button>
-        <button class="hero-carousel-dot" type="button" data-carousel-dot="1" aria-label="Show High Life" aria-pressed="false"></button>
+        <button class="hero-carousel-dot is-active" type="button" data-carousel-dot="0" aria-controls="featured-game-zpd" aria-label="Show Zero Pixel Dawn" aria-pressed="true"></button>
+        <button class="hero-carousel-dot" type="button" data-carousel-dot="1" aria-controls="featured-game-highlife" aria-label="Show High Life" aria-pressed="false"></button>
       </div>
       <span class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></span>
     </section>
@@ -231,6 +231,6 @@
     <span class="copyright">© <span id="year"></span> LAUMVP. ALL RIGHTS RESERVED.</span>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261211-dot-switch"></script>
 </body>
 </html>

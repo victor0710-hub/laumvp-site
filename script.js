@@ -133,8 +133,8 @@ if (window.matchMedia('(pointer:fine)').matches &&
     scheduleAutoplay();
   }
 
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => showSlide(Number(dot.dataset.carouselDot)));
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => showSlide(index));
   });
 
   carousel.addEventListener('mouseenter', () => {
