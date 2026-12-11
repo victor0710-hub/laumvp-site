@@ -85,19 +85,12 @@ if (window.matchMedia('(pointer:fine)').matches &&
 
   const slides = Array.from(carousel.querySelectorAll('[data-hero-slide]'));
   const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
-  const previousButton = carousel.querySelector('[data-carousel-prev]');
-  const nextButton = carousel.querySelector('[data-carousel-next]');
-  const toggleButton = carousel.querySelector('[data-carousel-toggle]');
-  const toggleIcon = carousel.querySelector('[data-carousel-toggle-icon]');
-  const currentCount = carousel.querySelector('[data-carousel-count]');
   const status = carousel.querySelector('[data-carousel-status]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (slides.length < 2 || !previousButton || !nextButton || !toggleButton) return;
+  if (slides.length < 2 || dots.length !== slides.length) return;
 
   let currentIndex = Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
-  let autoplayEnabled = !reducedMotion.matches;
-  let reducedMotionOverride = false;
   let isHovered = false;
   let hasFocus = false;
   let timerId = null;
@@ -116,17 +109,12 @@ if (window.matchMedia('(pointer:fine)').matches &&
       dot.classList.toggle('is-active', active);
       dot.setAttribute('aria-pressed', String(active));
     });
-
-    if (currentCount) currentCount.textContent = String(currentIndex + 1).padStart(2, '0');
-    toggleButton.setAttribute('aria-pressed', String(autoplayEnabled));
-    toggleButton.setAttribute('aria-label', autoplayEnabled ? 'Pause automatic slide advance' : 'Start automatic slide advance');
-    if (toggleIcon) toggleIcon.textContent = autoplayEnabled ? 'Ⅱ' : '▶';
   }
 
   function scheduleAutoplay() {
     window.clearTimeout(timerId);
     timerId = null;
-    if (!autoplayEnabled || (reducedMotion.matches && !reducedMotionOverride) || isHovered || hasFocus || document.hidden) return;
+    if (reducedMotion.matches || isHovered || hasFocus || document.hidden) return;
 
     timerId = window.setTimeout(() => {
       showSlide((currentIndex + 1) % slides.length, false);
@@ -142,19 +130,8 @@ if (window.matchMedia('(pointer:fine)').matches &&
     scheduleAutoplay();
   }
 
-  previousButton.addEventListener('click', () => showSlide(currentIndex - 1));
-  nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
   dots.forEach(dot => {
     dot.addEventListener('click', () => showSlide(Number(dot.dataset.carouselDot)));
-  });
-
-  toggleButton.addEventListener('click', () => {
-    autoplayEnabled = !autoplayEnabled;
-    reducedMotionOverride = autoplayEnabled && reducedMotion.matches;
-    // Activating Play is an explicit choice to resume, even while this control has focus.
-    if (autoplayEnabled) hasFocus = false;
-    updateControls();
-    scheduleAutoplay();
   });
 
   carousel.addEventListener('mouseenter', () => {
@@ -178,11 +155,7 @@ if (window.matchMedia('(pointer:fine)').matches &&
   document.addEventListener('visibilitychange', scheduleAutoplay);
 
   if (typeof reducedMotion.addEventListener === 'function') {
-    reducedMotion.addEventListener('change', event => {
-      if (event.matches && !reducedMotionOverride) autoplayEnabled = false;
-      updateControls();
-      scheduleAutoplay();
-    });
+    reducedMotion.addEventListener('change', scheduleAutoplay);
   }
 
   updateControls();
