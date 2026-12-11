@@ -70,38 +70,64 @@
   </header>
 
   <main>
-    <section class="hero zpd-hero" aria-labelledby="hero-title">
-      <div class="zpd-hero-image-wrap" aria-hidden="true">
-        <img src="assets/zpd-forest-scene.png" alt="" class="zpd-hero-image">
-      </div>
-      <div class="zpd-hero-shade" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-sweep" aria-hidden="true"></div>
-
-      <div class="hero-content reveal">
-        <div class="eyebrow zpd-hero-steam">
-          <span class="eyebrow-line"></span>
-          <i class="fa-brands fa-steam"></i>
-          Available on Steam
+    <section class="hero zpd-hero hero-carousel" id="featured-games" role="region" aria-roledescription="carousel" aria-label="Featured LauMVP games">
+      <article class="hero-slide hero-slide-zpd is-active" data-hero-slide role="group" aria-roledescription="slide" aria-label="1 of 2: Zero Pixel Dawn" aria-hidden="false">
+        <div class="zpd-hero-image-wrap" aria-hidden="true">
+          <img src="assets/zpd-forest-scene.png" alt="" class="zpd-hero-image">
         </div>
+        <div class="zpd-hero-shade" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-sweep" aria-hidden="true"></div>
 
-        <h1 id="hero-title" class="zpd-hero-title">
-          <span>ZERO</span>
-          <span>PIXEL</span>
-          <span class="zpd-blue">DAWN</span>
-        </h1>
+        <div class="hero-content reveal">
+          <div class="eyebrow zpd-hero-steam">
+            <span class="eyebrow-line"></span>
+            <i class="fa-brands fa-steam"></i>
+            Available on Steam
+          </div>
 
-        <p class="hero-copy">Enter, survive, loot, and extract. LauMVP's first released title is available now.</p>
+          <h1 id="hero-title" class="zpd-hero-title">
+            <span>ZERO</span>
+            <span>PIXEL</span>
+            <span class="zpd-blue">DAWN</span>
+          </h1>
 
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://store.steampowered.com/app/3797770/" target="_blank" rel="noopener">
-            <i class="fa-brands fa-steam"></i> View on Steam <span>↗</span>
-          </a>
-          <a class="button button-ghost" href="#games">See what's next</a>
+          <p class="hero-copy">Enter, survive, loot, and extract. LauMVP's first released title is available now.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://store.steampowered.com/app/3797770/" target="_blank" rel="noopener">
+              <i class="fa-brands fa-steam"></i> View on Steam <span>↗</span>
+            </a>
+            <a class="button button-ghost" href="#games">See what's next</a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+      <article class="hero-slide hero-slide-highlife" data-hero-slide role="group" aria-roledescription="slide" aria-label="2 of 2: High Life, coming soon" aria-hidden="true" inert>
+        <div class="highlife-hero-image-wrap" aria-hidden="true">
+          <img src="assets/high-life-hero.png" alt="" class="highlife-hero-image">
+        </div>
+        <div class="highlife-hero-shade" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+
+        <div class="highlife-hero-callout">
+          <span class="eyebrow highlife-hero-eyebrow"><span class="eyebrow-line"></span>In Development</span>
+          <h2 class="sr-only">High Life</h2>
+          <span class="highlife-coming-label"><span class="highlife-status-dot" aria-hidden="true"></span>Coming Soon</span>
+        </div>
+      </article>
+
+      <div class="hero-carousel-controls" role="group" aria-label="Featured game controls">
+        <span class="hero-slide-count" aria-hidden="true"><span data-carousel-count>01</span><span class="hero-slide-count-total">/ 02</span></span>
+        <div class="hero-carousel-dots" role="group" aria-label="Choose a featured game">
+          <button class="hero-carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Show Zero Pixel Dawn" aria-pressed="true"></button>
+          <button class="hero-carousel-dot" type="button" data-carousel-dot="1" aria-label="Show High Life" aria-pressed="false"></button>
+        </div>
+        <button class="hero-carousel-button" type="button" data-carousel-prev aria-label="Show previous game"><span aria-hidden="true">←</span></button>
+        <button class="hero-carousel-button" type="button" data-carousel-next aria-label="Show next game"><span aria-hidden="true">→</span></button>
+        <button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pause automatic slide advance" aria-pressed="true"><span aria-hidden="true" data-carousel-toggle-icon>Ⅱ</span></button>
+      </div>
+      <span class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></span>
     </section>
 
     <section class="manifesto section-pad">
@@ -128,9 +154,9 @@
         <div class="feature-art art-highlife coming-soon-art">
 
           <div class="coming-soon-lockup" aria-label="High Life coming soon">
-            <div class="coming-steam">
-              <i class="fa-brands fa-steam"></i>
-              <span>COMING TO STEAM</span>
+            <div class="coming-status">
+              <span class="coming-status-dot" aria-hidden="true"></span>
+              <span>IN DEVELOPMENT</span>
             </div>
             <div class="coming-word">COMING</div>
             <div class="soon-word">SOON</div>
@@ -143,7 +169,7 @@
 
         <div class="feature-info">
           <div>
-            <span class="status status-dev"><i class="fa-brands fa-steam"></i>&nbsp; COMING SOON</span>
+            <span class="status status-dev">COMING SOON</span>
             <h3>High Life</h3>
             <p>Cook your product. Build your customer network. Manage inventory, make deals, hide your stash, and stay one step ahead of the police — all in a pixel-art criminal sandbox.</p>
           </div>
