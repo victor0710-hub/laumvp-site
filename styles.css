@@ -3325,14 +3325,25 @@ footer{
 }
 .hero-carousel-controls{
   position:absolute;
-  left:50%;
+  right:clamp(18px,4vw,60px);
   bottom:clamp(18px,3.5vh,30px);
   z-index:10;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
-  transform:translateX(-50%);
+  gap:8px;
+}
+.hero-slide-count{
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  color:#f4f0e8;
+  font:800 12px/1 var(--body);
+  letter-spacing:.08em;
+}
+.hero-slide-count-total{
+  color:#96908b;
+  font-size:10px;
 }
 .hero-carousel-dot{
   appearance:none;
@@ -3421,6 +3432,7 @@ footer{
     font-size:clamp(21px,7vw,30px);
   }
   .hero-carousel-controls{
+    right:max(14px,env(safe-area-inset-right));
     bottom:max(13px,env(safe-area-inset-bottom));
   }
 }

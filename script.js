@@ -85,6 +85,7 @@ if (window.matchMedia('(pointer:fine)').matches &&
 
   const slides = Array.from(carousel.querySelectorAll('[data-hero-slide]'));
   const dots = Array.from(carousel.querySelectorAll('[data-carousel-dot]'));
+  const currentCount = carousel.querySelector('[data-carousel-count]');
   const status = carousel.querySelector('[data-carousel-status]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -109,6 +110,8 @@ if (window.matchMedia('(pointer:fine)').matches &&
       dot.classList.toggle('is-active', active);
       dot.setAttribute('aria-pressed', String(active));
     });
+
+    if (currentCount) currentCount.textContent = String(currentIndex + 1).padStart(2, '0');
   }
 
   function scheduleAutoplay() {
